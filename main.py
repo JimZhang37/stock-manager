@@ -3,6 +3,7 @@
 
 import argparse
 from commands.holdings import register_commands as register_holdings
+from commands.transactions import register_commands as register_transactions
 
 
 def main():
@@ -14,6 +15,7 @@ def main():
 
     # Register command groups
     register_holdings(subparsers)
+    register_transactions(subparsers)
 
     args = parser.parse_args()
     if args.command is None:
