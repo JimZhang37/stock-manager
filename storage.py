@@ -14,10 +14,7 @@ def load_account() -> Account:
 
 
 def save_account(account: Account) -> None:
-    """Save account to JSON file.
-
-    BUG: This will crash if the data/ directory doesn't exist.
-    The code assumes the directory is always present.
-    """
+    """Save account to JSON file."""
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(DATA_FILE, "w") as f:
         json.dump(account.to_dict(), f, indent=2)
