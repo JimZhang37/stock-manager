@@ -15,7 +15,12 @@ stock-manager/
 ├── storage.py               # JSON persistence (load/save)
 ├── commands/
 │   ├── __init__.py
-│   └── holdings.py          # add-position, list-positions, remove-position
+│   ├── holdings.py          # add-position, list-positions, remove-position
+│   ├── transactions.py      # buy, sell, list-transactions
+│   ├── pnl.py               # show-pnl, cash-balance, account-summary
+│   └── scenarios.py         # what-if-sold
+├── docs/
+│   └── USER_MANUAL.md       # Full command reference
 ├── scripts/
 │   └── create_sample_data.py  # Generates test data
 └── data/
@@ -28,7 +33,6 @@ stock-manager/
 - Each command module in `commands/` exposes a `register_commands(subparsers)` function
 - Tickers are always stored uppercase
 - Dates are ISO format strings (YYYY-MM-DD)
-- `storage.py` has a known bug: `save_account()` crashes if `data/` directory doesn't exist
 
 ## Adding a New Command Module
 
@@ -39,8 +43,8 @@ stock-manager/
 ## Testing
 
 ```bash
-python scripts/create_sample_data.py
-python main.py list-positions
-python main.py add-position NVDA 10 950.00
-python main.py list-positions
+python3 scripts/create_sample_data.py
+python3 main.py list-positions
+python3 main.py add-position NVDA 10 950.00
+python3 main.py list-positions
 ```
